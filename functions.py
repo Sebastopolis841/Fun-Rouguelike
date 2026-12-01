@@ -83,7 +83,7 @@ def friendScan(friend):
 
 def friendEquip(friend):
     global current
-    
+
     current.friend = friend
 
     current.friend.name = input("What would you like to name this " + friend.name + "? ")
@@ -459,8 +459,8 @@ def encounter():
         elif result == "friendLoss":
             print(current.friend.name + " was defeated. They will respawn next in the next room.")
         
-
-        result = friendAttack()
+        if current.friend.health > 0:
+            result = friendAttack()
 
         if result == "victory":
             victory()
@@ -503,7 +503,8 @@ def cottage():
             print()
 
         elif action.lower() == "b":
-            break
+            print("You leave the room.")
+            return
 
         else:
             print("Please select either \'A\' or \'B\'.")
