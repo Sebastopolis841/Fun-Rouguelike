@@ -82,6 +82,8 @@ def friendScan(friend):
     print("Dodge: " + str(friend.dodge))
 
 def friendEquip(friend):
+    global current
+    
     current.friend = friend
 
     current.friend.name = input("What would you like to name this " + friend.name + "? ")
@@ -407,6 +409,7 @@ def encounter():
                 result = playerAttack()
                 if result == "victory":
                     victory()
+                    return "victory"
                 
                 help = False
 
@@ -450,7 +453,8 @@ def encounter():
             exit()
 
         elif result == "victory":
-                    victory()
+            victory()
+            return "victory"
         
         elif result == "friendLoss":
             print(current.friend.name + " was defeated. They will respawn next in the next room.")
@@ -460,10 +464,18 @@ def encounter():
 
         if result == "victory":
             victory()
+            return "victory"
 
 
         enemyIncDamage()
         playerIncDamage()
+
+        if current.health <= 0:
+            print("You lost. ):")
+            exit()
+        elif current.enemy.health <= 0:
+            victory()
+            return "victory"
 
         counter = False
 def summon(enemy):
